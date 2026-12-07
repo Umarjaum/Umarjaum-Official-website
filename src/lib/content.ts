@@ -2,6 +2,9 @@ const screen = (filename: string) => `/media/screens/publishrank-2.26.0/${filena
 
 export const screens = {
   dashboard: screen("publishrank-seo-dashboard"),
+  releaseScore: "/media/screens/publishrank-2.27.0/publishrank-seo-score.png",
+  releaseOptOut: "/media/screens/publishrank-2.27.0/frontend-analytics-opt-out-button.png",
+  releaseSitemap: "/media/screens/publishrank-2.27.0/publishrank-sitemap-health-mobile.png",
   features: screen("publishrank-modules"),
   sitemapHub: screen("publishrank-sitemap-health"),
   schema: screen("publishrank-schema-studio"),
@@ -98,7 +101,7 @@ export const workflow = [
 export const stats: { value?: number; display?: string; suffix?: string; label: string }[] = [
   { value: 41, suffix: "+", label: "Built-in SEO tools" },
   { value: 100, suffix: "%", label: "Free & open source" },
-  { display: "v2.26.2", label: "Latest release" },
+  { display: "v2.27.0", label: "Latest release" },
   { value: 0, label: "Ads or trackers on this site" },
 ];
 
@@ -113,7 +116,7 @@ export const faqs = [
   ],
   [
     "Is PublishRank on WordPress.org?",
-    "PublishRank has a WordPress.org listing and its current downloadable release is 2.26.2. The included validation report records checks on WordPress 7.1.5, PHP 8.3 and SQLite on a sandbox site, not a production host, and lists untested runtimes and areas. WordPress 6.3 and PHP 7.4 were not runtime-tested in that report.",
+    "PublishRank has a WordPress.org listing and its current downloadable release is 2.27.0. The supplied release report records 321 integration checks and 161 browser checks on disposable WordPress 7.1.5 / PHP 8.4.28 / SQLite. The new test scripts named in the report are absent from the published source and cannot be independently rerun from it; the owner's live site was not tested. WordPress 6.3, PHP 7.4, MySQL/MariaDB, multisite, WooCommerce and multilingual integrations remain untested.",
   ],
   [
     "How does a background in physics shape the work?",

@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   Building2,
   Github,
+  Lock,
   Newspaper,
   ShieldCheck,
   Sparkles,
@@ -38,9 +39,9 @@ export const Route = createFileRoute("/publishrank")({
       path: "/publishrank",
       title: `PublishRank SEO ${release} — WordPress SEO Plugin by UmarJaum`,
       description:
-        "PublishRank SEO 2.26.2 adds a unified Classic Editor dock, Media tab and image licence metadata, expanded preview simulations, and the publishrank/v1 REST API. See the validation report's test scope and limits.",
+        "PublishRank SEO 2.27.0 corrects News sitemap dates, adds analytics privacy signals and visitor opt-out, protects editorial REST data, and improves sitemap reliability. The supplied test scripts are not in the published source; see the release report for scope and limits.",
       image: "/og/og-publishrank.jpg",
-      imageAlt: "UmarJaum's PublishRank SEO for WordPress project, release 2.26.2",
+      imageAlt: "UmarJaum's PublishRank SEO for WordPress project, release 2.27.0",
       extraGraph: [softwareSchema()],
     }),
   component: PublishRank,
@@ -48,46 +49,46 @@ export const Route = createFileRoute("/publishrank")({
 
 const tools = [
   {
-    id: "gutenberg-sidebar",
+    id: "news-sitemap-dates",
+    Icon: Newspaper,
+    title: "News sitemap dates stay tied to publication",
+    text: "Editing an older article no longer makes it newly eligible or changes its publication date in the News sitemap; the configured freshness window remains intact.",
+  },
+  {
+    id: "analytics-privacy",
+    Icon: ShieldCheck,
+    title: "First-party analytics privacy controls",
+    text: "Do Not Track and Global Privacy Control are honored on the server; visitors can opt out, pseudonymous visitor codes expire after one day, and aggregate-data retention is configurable.",
+  },
+  {
+    id: "rest-privacy",
+    Icon: Lock,
+    title: "Editorial metadata protected in public REST output",
+    text: "Registered PublishRank SEO metadata and public keyword output are protected from anonymous disclosure by default; newsroom duplicate checks also withhold other authors' unpublished headlines.",
+  },
+  {
+    id: "sitemap-reliability",
     Icon: Workflow,
-    title: "Safer SEO permissions and editor saves",
-    text: "SEO edits require Edit SEO alongside post-edit access. The block-editor bridge runs PublishRank's own field savers once instead of replaying every save_post handler; the included report records a test counter confirming one third-party save handler run.",
+    title: "More reliable sitemap cache and shard counts",
+    text: "Site-address, permalink and excluded-category changes refresh the relevant sitemaps, while large sitemap indexes track shard totals and recount overdue counts on demand.",
+  },
+  {
+    id: "seo-score-ceilings",
+    Icon: Sparkles,
+    title: "SEO scores explain their ceilings",
+    text: "Very short content and posts with several failed checks receive a lower score ceiling, with an explanation shown in the score card.",
+  },
+  {
+    id: "report-scope",
+    Icon: ShieldCheck,
+    title: "Release evidence with explicit limits",
+    text: "The supplied report records 321 integration checks and 161 browser checks on disposable WordPress 7.1.5 / PHP 8.4.28 / SQLite. The new test scripts are absent from the published source, and the owner's live site was not tested.",
   },
   {
     id: "classic-editor-dock",
     Icon: Sparkles,
-    title: "One Classic Editor SEO dock",
-    text: "Fields, Preview, Analysis, Schema, Multilingual and Media tabs share one movable, resizable dock. Users without Edit SEO see values read-only; tab and fold behavior are documented in the included validation report.",
-  },
-  {
-    id: "media-tab",
-    Icon: ShieldCheck,
-    title: "Media tab and image controls",
-    text: "Review images used by an item and edit Media Library fields in place. The report records stale-change protection (409), permission checks, URL validation, social image controls and safe dry-run checks.",
-  },
-  {
-    id: "image-licence-metadata",
-    Icon: ShieldCheck,
-    title: "Image credit and licence metadata",
-    text: "Record credit, creator, copyright, licence URL and acquisition page. These values can populate ImageObject fields; IPTC upload credit and copyright are used when the editor fields are empty.",
-  },
-  {
-    id: "preview-simulations",
-    Icon: Workflow,
-    title: "Google, Bing and social preview simulations",
-    text: "Search previews switch between Google and Bing desktop/mobile. Separate Facebook, LinkedIn, WhatsApp and X cards show image size/aspect ratio and are labelled simulations.",
-  },
-  {
-    id: "rest-api",
-    Icon: Newspaper,
-    title: "New publishrank/v1 REST API",
-    text: "The new endpoints expose post SEO GET/PATCH, analysis, rendered head metadata and JSON-LD for headless sites, schema and sitemaps. Editorial focus keywords and keyphrases are not public by default.",
-  },
-  {
-    id: "analytics-schema-fixes",
-    Icon: ShieldCheck,
-    title: "Analytics limits and schema correction",
-    text: "Analytics collection adds a configurable rate limit and rejects over-long paths. The invalid SatireNewsArticle value is mapped to SatiricalArticle. Schema requirement dates show their review date but were not re-verified against live Google documentation in this release.",
+    title: "Earlier editor, media and REST improvements",
+    text: "Earlier releases added the Classic Editor dock, Media tab, image licence metadata, search/social previews and publishrank/v1 REST endpoints; those are retained in the release history.",
   },
   {
     id: "schema-studio",
@@ -106,30 +107,6 @@ const tools = [
     Icon: Newspaper,
     title: "Local SEO for up to 50 locations",
     text: "Create branch pages with their own details, hours and LocalBusiness entities connected to the parent organization. The release report records 134 of 134 selectable business types passing registry checks.",
-  },
-  {
-    id: "live-previews",
-    Icon: Sparkles,
-    title: "Live previews",
-    text: "Review WooCommerce Product and ProductGroup data, real breadcrumb parents, and desktop/mobile sign-in layouts while editing.",
-  },
-  {
-    id: "multilingual-content",
-    Icon: ShieldCheck,
-    title: "More accurate multilingual content signals",
-    text: "Unicode-aware word counts and article-language detection improve structured data and Markdown/AI output for Arabic, Urdu and other non-Latin content.",
-  },
-  {
-    id: "setup-confirmation",
-    Icon: Workflow,
-    title: "A clearer first-run security setup",
-    text: "The setup wizard saves a private sign-in address and explains its 10-minute confirmation window, with a direct confirmation action before the temporary safety period expires.",
-  },
-  {
-    id: "traffic-guard",
-    Icon: ShieldCheck,
-    title: "Traffic Guard",
-    text: "Review Monitor and Enforce modes, configurable rules, temporary blocks, rate limits and event logs. Unknown visitor locations are allowed by default.",
   },
   {
     id: "first-party-analytics",
@@ -171,7 +148,7 @@ function PublishRank() {
             <span className="serif-accent text-signal-gradient">for every WordPress website.</span>
           </>
         }
-        intro={`I’m UmarJaum, developer of PublishRank SEO for WordPress. Version ${release} is a free, open-source release for businesses, stores, creators and publishers, with optional newsroom tools. This update adds a unified Classic Editor dock, media controls and image licence metadata, expanded preview simulations, and the publishrank/v1 REST API. The included validation report documents its specific test environment and limitations.`}
+        intro={`I’m UmarJaum, developer of PublishRank SEO for WordPress. Version ${release} is a free, open-source release for businesses, stores, creators and publishers, with optional newsroom tools. This update corrects News sitemap publication-date handling, adds server-side analytics privacy signals and visitor opt-out, protects editorial REST data, and improves sitemap reliability and score feedback. The supplied report documents its test environment and limitations.`}
       >
         <div className="flex flex-wrap gap-3">
           <Magnetic>
@@ -227,16 +204,16 @@ function PublishRank() {
             Release report scope and additional maintainer testing
           </h2>
           <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">
-            The included report records WordPress 7.1.5 with a SQLite drop-in, PHP 8.3, Chromium
-            (Playwright), Twenty Twenty-Five and Classic Editor checks. It reports PHP lint on 266
-            files with zero errors, one PHPCompatibility finding fixed, JavaScript checks, and
-            editor, permissions, media, REST, analytics and schema checks. These are the report's
-            results, not checks independently rerun for this website publication.
+            The supplied report records 321 integration checks and 161 browser checks on a
+            disposable WordPress 7.1.5 / PHP 8.4.28 / SQLite site. These are the report's results,
+            not checks independently rerun for this website publication; the owner's live site was
+            not tested.
           </p>
           <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">
             The package lists WordPress 6.3+ and PHP 7.4+ as minimum requirements and WordPress 7.1
-            as tested up to. The report did not runtime-test WordPress 6.3 or PHP 7.4; PHP 7.4
-            received static compatibility scanning only.
+            as tested up to. The report did not runtime-test WordPress 6.3 or PHP 7.4;
+            MySQL/MariaDB, multisite, WooCommerce and multilingual integrations were also not
+            tested.
           </p>
           <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">
             The report also lists MySQL/MariaDB, multisite, WooCommerce, WPML/Polylang, object
@@ -251,10 +228,32 @@ function PublishRank() {
       <section className="wrap pb-16">
         <div data-scale-in>
           <Evidence
-            src={screens.dashboard}
-            alt="PublishRank dashboard in the WordPress admin"
-            label="PublishRank / Dashboard"
-            caption="Historical PublishRank 2.26.0 dashboard capture from a local test site with demo content; it is not a 2.26.2 screenshot."
+            src={screens.releaseScore}
+            alt="PublishRank 2.27.0 SEO Score screen in the WordPress admin"
+            label="PublishRank 2.27.0 / SEO Score"
+            caption="PublishRank 2.27.0 capture from a disposable local test site with demo content; not a customer or production record."
+          />
+        </div>
+      </section>
+
+      <section className="wrap pb-16" aria-labelledby="release-screenshots-title">
+        <SectionHead
+          eyebrow="2.27.0 interface evidence"
+          title="Privacy choices and mobile sitemap health."
+          intro="These supplied screenshots come from the disposable validation site and use demo data; they are not customer or production records. The privacy screen shows the visitor opt-out state, and the Sitemap Hub capture is from a phone-sized viewport."
+        />
+        <div className="grid gap-5 md:grid-cols-2" data-stagger>
+          <Evidence
+            src={screens.releaseOptOut}
+            alt="PublishRank analytics opt-out confirmation on the demo site"
+            label="Analytics / Visitor opt-out"
+            caption="The visitor's opt-out choice is confirmed on the local test site."
+          />
+          <Evidence
+            src={screens.releaseSitemap}
+            alt="PublishRank 2.27.0 Sitemap Hub on a phone-sized viewport"
+            label="Sitemap Hub / Mobile"
+            caption="Current-release interface capture at 390 × 844; demo site data only."
           />
         </div>
       </section>
@@ -263,7 +262,7 @@ function PublishRank() {
         <SectionHead
           eyebrow={`Release changes and product capabilities · ${release}`}
           title="A cross-industry product, with deeper publisher workflows."
-          intro="The first cards describe 2.26.2 changes using the included validation report; the remaining cards describe carried-forward product areas. The report distinguishes recorded checks from environments and areas not performed."
+          intro="The first cards describe the current 2.27.0 changes using the supplied report; the remaining cards describe carried-forward product areas. The report distinguishes recorded checks from environments and areas not performed."
         />
         <div className="grid gap-4 md:grid-cols-2" data-stagger>
           {tools.map(({ id, Icon, title, text }) => (
@@ -363,7 +362,7 @@ function PublishRank() {
               rel="noopener noreferrer"
               className={ctaVariants({ variant: "glass", size: "lg" })}
             >
-              Read full 2.26.2 validation report <ArrowUpRight className="size-4" />
+              Read full 2.27.0 validation report <ArrowUpRight className="size-4" />
             </a>
           </div>
         </div>

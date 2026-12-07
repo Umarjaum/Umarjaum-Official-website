@@ -118,7 +118,8 @@ function About() {
                 PublishRank is the clearest expression of that approach so far: free, open-source
                 WordPress SEO for businesses, stores, publishers and every kind of site, with Local
                 SEO for 134 selectable business options. The WordPress.org listing currently serves
-                an experimental 2.24.0 candidate, not a production release.
+                version {PUBLISHRANK_VERSION}. The current release report records disposable
+                test-site results and explicitly lists compatibility areas that were not tested.
               </p>
               <p>
                 The goal is not to promise rankings. The goal is to help site owners and teams own a

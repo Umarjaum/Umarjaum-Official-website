@@ -138,10 +138,10 @@ function Home() {
             <div data-scale-in="hero">
               <Evidence
                 priority
-                src={screens.dashboard}
-                alt="PublishRank dashboard inside the WordPress admin"
-                label="PublishRank / Dashboard"
-                caption={`PublishRank ${PUBLISHRANK_VERSION} interface capture from a local test site with demo content.`}
+                src={screens.releaseScore}
+                alt="PublishRank 2.27.0 SEO Score screen inside the WordPress admin"
+                label="PublishRank 2.27.0 / SEO Score"
+                caption="2.27.0 interface capture from a disposable WordPress test site with demo content; not a customer or production record."
                 className="shadow-[0_40px_120px_-30px_color-mix(in_oklab,var(--signal)_45%,transparent)]"
               />
             </div>

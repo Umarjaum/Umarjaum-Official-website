@@ -14,12 +14,12 @@ export const DESCRIPTION =
 
 export const PUBLISHRANK_URL = "https://publishrankseo.vercel.app";
 export const PUBLISHRANK_VIDEO = `${PUBLISHRANK_URL}/video`;
-export const PUBLISHRANK_RELEASE_REPORT = "/reports/publishrank-2.26.2-release-report.md";
+export const PUBLISHRANK_RELEASE_REPORT = "/reports/publishrank-2.27.0-release-report.md";
 export const PUBLISHRANK_REPO = "https://github.com/Umarjaum/PublishRank";
 export const PUBLISHRANK_RELEASES = "https://github.com/Umarjaum/PublishRank/releases";
 export const PUBLISHRANK_WPORG = "https://wordpress.org/plugins/publishrank/";
-export const PUBLISHRANK_VERSION = "2.26.2";
-export const DOWNLOAD_URL = "https://publishrankseo.vercel.app/downloads/PublishRank-2.26.2.zip";
+export const PUBLISHRANK_VERSION = "2.27.0";
+export const DOWNLOAD_URL = "https://publishrankseo.vercel.app/downloads/PublishRank-2.27.0.zip";
 export const GITHUB_URL = "https://github.com/Umarjaum";
 
 export const SOCIALS = {

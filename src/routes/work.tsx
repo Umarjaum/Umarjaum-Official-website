@@ -100,7 +100,7 @@ function Work() {
         <SectionHead
           eyebrow="A real interface, not a mockup"
           title="Evidence matters."
-          intro={`These WordPress-admin captures are from PublishRank ${PUBLISHRANK_VERSION}, taken on a local test site with demo content.`}
+          intro="These retained WordPress-admin captures are from PublishRank 2.26.0, taken on a local test site with demo content. Current 2.27.0 release evidence appears on the PublishRank product page."
         />
         <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <div data-scale-in>
