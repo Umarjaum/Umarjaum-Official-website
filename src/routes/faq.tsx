@@ -13,7 +13,7 @@ export const Route = createFileRoute("/faq")({
       path: "/faq",
       title: "FAQ — Who is UmarJaum & What is PublishRank?",
       description:
-        "Direct answers about UmarJaum (Muhammad Umar Jabbar), his physics background and the free PublishRank WordPress SEO plugin.",
+        "Direct answers about UmarJaum and PublishRank SEO for WordPress, including the 2.27.1 core-asset cache fix and package compatibility metadata.",
       pageType: "FAQPage",
       image: "/og/og-faq.jpg",
       imageAlt: "FAQ — Who is UmarJaum and what is PublishRank?",

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { pageHead } from "@/lib/seo";
+import { faqs } from "@/lib/content";
+import { faqSchema, pageHead } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 const metaValue = (head: ReturnType<typeof pageHead>, key: string) =>
@@ -17,5 +18,17 @@ describe("share images", () => {
   it("canonical points at the new vercel address", () => {
     const head = pageHead({ path: "/about", title: "About", description: "x" });
     expect(head.links[0]?.href).toBe("https://umarjaum.vercel.app/about");
+  });
+});
+
+describe("FAQ structured data", () => {
+  it("matches the visible FAQ questions and answers", () => {
+    const schema = faqSchema("/faq");
+    expect(
+      schema.mainEntity.map(({ name, acceptedAnswer }) => [name, acceptedAnswer.text]),
+    ).toEqual(faqs);
+    expect(
+      schema.mainEntity.some(({ name }) => name === "What does PublishRank 2.27.1 change?"),
+    ).toBe(true);
   });
 });

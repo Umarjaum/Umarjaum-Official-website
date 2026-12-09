@@ -101,7 +101,7 @@ export const workflow = [
 export const stats: { value?: number; display?: string; suffix?: string; label: string }[] = [
   { value: 41, suffix: "+", label: "Built-in SEO tools" },
   { value: 100, suffix: "%", label: "Free & open source" },
-  { display: "v2.27.0", label: "Latest release" },
+  { display: "v2.27.1", label: "Latest release" },
   { value: 0, label: "Ads or trackers on this site" },
 ];
 
@@ -111,20 +111,28 @@ export const faqs = [
     "UmarJaum is the public identity of Muhammad Umar Jabbar, a physicist from Pakistan, developer and SEO engineer. He is the founder, CEO and developer of the PublishRank WordPress SEO Plugin.",
   ],
   [
-    "What is PublishRank?",
+    "What does PublishRank include for WordPress SEO?",
     "PublishRank is a free, open-source WordPress SEO plugin for businesses and websites of every kind, including publishers and newsrooms. It combines sitewide metadata, schema, sitemaps, redirects, diagnostics, Local SEO for 134 selectable business options across 14 niches, and specialist editorial tools.",
   ],
   [
-    "Is PublishRank on WordPress.org?",
-    "PublishRank has a WordPress.org listing and its current downloadable release is 2.27.0. The supplied release report records 321 integration checks and 161 browser checks on disposable WordPress 7.1.5 / PHP 8.4.28 / SQLite. The new test scripts named in the report are absent from the published source and cannot be independently rerun from it; the owner's live site was not tested. WordPress 6.3, PHP 7.4, MySQL/MariaDB, multisite, WooCommerce and multilingual integrations remain untested.",
+    "What does PublishRank 2.27.1 change?",
+    "When “Hide the WordPress version” is enabled, WordPress core CSS and JavaScript URLs keep an opaque cache token that changes for each core release. This lets browsers and CDNs refresh core assets without exposing the WordPress version. The fix addresses stale toolbar CSS and doubled icons after an update, reproduced on WordPress 7.2.",
+  ],
+  [
+    "Which WordPress and PHP versions does the package list?",
+    "The 2.27.1 package lists WordPress 6.3+ and PHP 7.4+ as minimum requirements, and WordPress 7.1 as tested up to. Its WordPress 7.2 reference describes the specific toolbar-cache reproduction; it is not a general compatibility test claim for 7.2.",
+  ],
+  [
+    "Does PublishRank guarantee indexing or search rankings?",
+    "No. PublishRank provides SEO controls and diagnostics, but search engines decide what they crawl, index and rank. The plugin does not guarantee indexing, traffic or rankings.",
+  ],
+  [
+    "Where can I download PublishRank 2.27.1 and check its source?",
+    "Download the 2.27.1 ZIP from this site’s PublishRank page. The official WordPress.org listing, GitHub source and release history are linked there too.",
   ],
   [
     "How does a background in physics shape the work?",
     "Physics trains you to model a system, measure it and trust evidence over assumptions. That same discipline drives how PublishRank exposes SEO decisions: inspectable, testable and explainable.",
-  ],
-  [
-    "Where can I find the PublishRank website?",
-    "PublishRank has its own official website, linked from the PublishRank page, the top bar and the footer of this site, along with its source code and releases.",
   ],
   [
     "Can I collaborate or ask about a project?",

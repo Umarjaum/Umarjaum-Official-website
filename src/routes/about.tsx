@@ -9,7 +9,7 @@ import { SectionHead } from "@/components/site/SectionHead";
 import { Spotlight } from "@/components/site/Spotlight";
 import { principles } from "@/lib/content";
 import { pageHead } from "@/lib/seo";
-import { LEGAL_NAME } from "@/lib/site";
+import { LEGAL_NAME, PUBLISHRANK_VERSION } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
@@ -117,9 +117,9 @@ function About() {
               <p>
                 PublishRank is the clearest expression of that approach so far: free, open-source
                 WordPress SEO for businesses, stores, publishers and every kind of site, with Local
-                SEO for 134 selectable business options. The WordPress.org listing currently serves
-                version {PUBLISHRANK_VERSION}. The current release report records disposable
-                test-site results and explicitly lists compatibility areas that were not tested.
+                SEO for 134 selectable business options. The current package is version
+                {PUBLISHRANK_VERSION}. Its release report separates package compatibility metadata
+                from the checks run while updating this website.
               </p>
               <p>
                 The goal is not to promise rankings. The goal is to help site owners and teams own a

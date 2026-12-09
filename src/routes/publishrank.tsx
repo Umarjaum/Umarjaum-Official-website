@@ -7,7 +7,6 @@ import {
   Newspaper,
   ShieldCheck,
   Sparkles,
-  Workflow,
 } from "lucide-react";
 import { useRef } from "react";
 import { ctaVariants } from "@/components/site/cta";
@@ -39,9 +38,9 @@ export const Route = createFileRoute("/publishrank")({
       path: "/publishrank",
       title: `PublishRank SEO ${release} — WordPress SEO Plugin by UmarJaum`,
       description:
-        "PublishRank SEO 2.27.0 corrects News sitemap dates, adds analytics privacy signals and visitor opt-out, protects editorial REST data, and improves sitemap reliability. The supplied test scripts are not in the published source; see the release report for scope and limits.",
+        "PublishRank SEO 2.27.1 keeps opaque cache tokens on WordPress core CSS/JS URLs when version hiding is enabled, so caches refresh after core updates.",
       image: "/og/og-publishrank.jpg",
-      imageAlt: "UmarJaum's PublishRank SEO for WordPress project, release 2.27.0",
+      imageAlt: "UmarJaum's PublishRank SEO for WordPress project, release 2.27.1",
       extraGraph: [softwareSchema()],
     }),
   component: PublishRank,
@@ -49,40 +48,22 @@ export const Route = createFileRoute("/publishrank")({
 
 const tools = [
   {
-    id: "news-sitemap-dates",
-    Icon: Newspaper,
-    title: "News sitemap dates stay tied to publication",
-    text: "Editing an older article no longer makes it newly eligible or changes its publication date in the News sitemap; the configured freshness window remains intact.",
-  },
-  {
-    id: "analytics-privacy",
+    id: "core-asset-cache-token",
     Icon: ShieldCheck,
-    title: "First-party analytics privacy controls",
-    text: "Do Not Track and Global Privacy Control are honored on the server; visitors can opt out, pseudonymous visitor codes expire after one day, and aggregate-data retention is configurable.",
+    title: "Core asset caches refresh without revealing the WordPress version",
+    text: "When “Hide the WordPress version” is enabled, core CSS and JavaScript URLs retain an opaque token that changes with each WordPress release. Browsers and CDNs can request fresh files without exposing the version.",
   },
   {
-    id: "rest-privacy",
-    Icon: Lock,
-    title: "Editorial metadata protected in public REST output",
-    text: "Registered PublishRank SEO metadata and public keyword output are protected from anonymous disclosure by default; newsroom duplicate checks also withhold other authors' unpublished headlines.",
-  },
-  {
-    id: "sitemap-reliability",
-    Icon: Workflow,
-    title: "More reliable sitemap cache and shard counts",
-    text: "Site-address, permalink and excluded-category changes refresh the relevant sitemaps, while large sitemap indexes track shard totals and recount overdue counts on demand.",
-  },
-  {
-    id: "seo-score-ceilings",
+    id: "toolbar-cache-fix",
     Icon: Sparkles,
-    title: "SEO scores explain their ceilings",
-    text: "Very short content and posts with several failed checks receive a lower score ceiling, with an explanation shown in the score card.",
+    title: "Fix for stale toolbar CSS after a core update",
+    text: "The change addresses doubled WordPress toolbar icons caused by stale cached CSS after a core update. The release note identifies WordPress 7.2 as the reproduction environment.",
   },
   {
-    id: "report-scope",
-    Icon: ShieldCheck,
-    title: "Release evidence with explicit limits",
-    text: "The supplied report records 321 integration checks and 161 browser checks on disposable WordPress 7.1.5 / PHP 8.4.28 / SQLite. The new test scripts are absent from the published source, and the owner's live site was not tested.",
+    id: "package-compatibility",
+    Icon: Lock,
+    title: "Package requirements and tested-up-to metadata",
+    text: "The 2.27.1 package lists WordPress 6.3+ and PHP 7.4+ as minimum requirements, and WordPress 7.1 as tested up to. Its WordPress 7.2 note is a focused reproduction, not a broad compatibility test claim.",
   },
   {
     id: "classic-editor-dock",
@@ -199,28 +180,19 @@ function PublishRank() {
           className="glass-strong rounded-2xl border border-primary/20 p-6 md:p-8"
           data-reveal
         >
-          <p className="eyebrow">Validation report · {release}</p>
+          <p className="eyebrow">Release note · {release}</p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight">
-            Release report scope and additional maintainer testing
+            Release note and package metadata
           </h2>
           <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">
-            The supplied report records 321 integration checks and 161 browser checks on a
-            disposable WordPress 7.1.5 / PHP 8.4.28 / SQLite site. These are the report's results,
-            not checks independently rerun for this website publication; the owner's live site was
-            not tested.
+            The package changelog describes an opaque per-release token on WordPress core CSS and
+            JavaScript URLs when version hiding is enabled. It says this fixes stale cached toolbar
+            CSS and doubled icons after a core update, reproduced on WordPress 7.2.
           </p>
           <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">
             The package lists WordPress 6.3+ and PHP 7.4+ as minimum requirements and WordPress 7.1
-            as tested up to. The report did not runtime-test WordPress 6.3 or PHP 7.4;
-            MySQL/MariaDB, multisite, WooCommerce and multilingual integrations were also not
-            tested.
-          </p>
-          <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">
-            The report also lists MySQL/MariaDB, multisite, WooCommerce, WPML/Polylang, object
-            cache, screen reader and full keyboard-only review, RTL, mobile editor, the Save-button
-            lock, load/performance testing, and live Google/social validation services as not
-            performed. Compatibility can vary by hosting, theme and plugin combination; no
-            search-ranking outcome is claimed.
+            as tested up to. The 7.2 reproduction does not establish broad tested compatibility
+            through WordPress 7.2. No WordPress plugin test matrix was run for this website update.
           </p>
         </div>
       </section>
@@ -260,9 +232,9 @@ function PublishRank() {
 
       <section className="wrap py-16 md:py-24">
         <SectionHead
-          eyebrow={`Release changes and product capabilities · ${release}`}
+          eyebrow={`Release fix and product capabilities · ${release}`}
           title="A cross-industry product, with deeper publisher workflows."
-          intro="The first cards describe the current 2.27.0 changes using the supplied report; the remaining cards describe carried-forward product areas. The report distinguishes recorded checks from environments and areas not performed."
+          intro="The first cards describe the 2.27.1 maintenance fix and package compatibility metadata. The remaining cards describe product capabilities carried forward from earlier releases."
         />
         <div className="grid gap-4 md:grid-cols-2" data-stagger>
           {tools.map(({ id, Icon, title, text }) => (
@@ -362,7 +334,7 @@ function PublishRank() {
               rel="noopener noreferrer"
               className={ctaVariants({ variant: "glass", size: "lg" })}
             >
-              Read full 2.27.0 validation report <ArrowUpRight className="size-4" />
+              Read full 2.27.1 release report <ArrowUpRight className="size-4" />
             </a>
           </div>
         </div>
