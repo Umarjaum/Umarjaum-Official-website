@@ -28,7 +28,7 @@ describe("FAQ structured data", () => {
       schema.mainEntity.map(({ name, acceptedAnswer }) => [name, acceptedAnswer.text]),
     ).toEqual(faqs);
     expect(
-      schema.mainEntity.some(({ name }) => name === "What does PublishRank 2.27.1 change?"),
+      schema.mainEntity.some(({ name }) => name === "What does PublishRank 2.28.0 change?"),
     ).toBe(true);
   });
 });

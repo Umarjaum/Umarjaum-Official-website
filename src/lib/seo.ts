@@ -115,14 +115,16 @@ export function softwareSchema() {
     isAccessibleForFree: true,
     license: "https://www.gnu.org/licenses/gpl-2.0.html",
     description:
-      "PublishRank SEO for WordPress 2.27.1 is a free, open-source plugin for businesses, stores, creators, publishers and websites of every kind. When Hide the WordPress version is enabled, WordPress core CSS and JavaScript URLs retain an opaque cache token that changes with each core release. The package lists WordPress 6.3+ and PHP 7.4+ as minimum requirements and WordPress 7.1 as tested up to.",
+      "PublishRank SEO for WordPress 2.28.0 is a free, open-source plugin for businesses, stores, creators, publishers and websites of every kind. It adds one-save Minor edit for typo fixes and clearer, permission-aware editor controls. The package lists WordPress 6.3+ and PHP 7.4+ as minimum requirements and WordPress 7.1 as tested up to.",
     downloadUrl: DOWNLOAD_URL,
     installUrl: PUBLISHRANK_WPORG,
     creator: { "@id": `${SITE_URL}/#person`, name: LEGAL_NAME, url: SITE_URL },
     author: { "@id": `${SITE_URL}/#person` },
     publisher: { "@id": `${SITE_URL}/#organization` },
     featureList: [
-      "When WordPress version hiding is enabled, core CSS and JavaScript URLs retain an opaque cache token that changes with each core release",
+      "One-save Minor edit for typo fixes on published content, preserving the last real modified date when conditions allow",
+      "A shorter WordPress admin menu and block-editor SEO panel",
+      "Read-only block-editor SEO fields for users without Edit SEO permission",
       "Local SEO for 134 selectable business types, WooCommerce SEO, redirects, schema and sitewide metadata",
       "News sitemap, first-party analytics privacy controls, editorial REST protections, sitemap diagnostics and SEO score feedback",
     ],

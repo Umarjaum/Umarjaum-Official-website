@@ -38,9 +38,9 @@ export const Route = createFileRoute("/publishrank")({
       path: "/publishrank",
       title: `PublishRank SEO ${release} — WordPress SEO Plugin by UmarJaum`,
       description:
-        "PublishRank SEO 2.27.1 keeps opaque cache tokens on WordPress core CSS/JS URLs when version hiding is enabled, so caches refresh after core updates.",
+        "PublishRank SEO 2.28.0 adds one-save Minor edit, a shorter admin menu and permission-aware block-editor SEO controls.",
       image: "/og/og-publishrank.jpg",
-      imageAlt: "UmarJaum's PublishRank SEO for WordPress project, release 2.27.1",
+      imageAlt: "UmarJaum's PublishRank SEO for WordPress project, release 2.28.0",
       extraGraph: [softwareSchema()],
     }),
   component: PublishRank,
@@ -48,22 +48,28 @@ export const Route = createFileRoute("/publishrank")({
 
 const tools = [
   {
-    id: "core-asset-cache-token",
+    id: "minor-edit",
     Icon: ShieldCheck,
-    title: "Core asset caches refresh without revealing the WordPress version",
-    text: "When “Hide the WordPress version” is enabled, core CSS and JavaScript URLs retain an opaque token that changes with each WordPress release. Browsers and CDNs can request fresh files without exposing the version.",
+    title: "Correct a typo without changing the last updated date",
+    text: "Minor edit applies to one save on a published post. It never changes the publication date, is skipped if the headline, date or status changes, and records each use for editorial review.",
   },
   {
-    id: "toolbar-cache-fix",
+    id: "focused-editor",
     Icon: Sparkles,
-    title: "Fix for stale toolbar CSS after a core update",
-    text: "The change addresses doubled WordPress toolbar icons caused by stale cached CSS after a core update. The release note identifies WordPress 7.2 as the reproduction environment.",
+    title: "A shorter admin menu and SEO panel",
+    text: "The main PublishRank screens stay in view while less-used screens move under More tools. The block-editor SEO panel fits six tabs on one row and uses a compact score summary.",
+  },
+  {
+    id: "role-aware-seo",
+    Icon: Lock,
+    title: "Permission-aware block editor",
+    text: "Users without Edit SEO permission now see read-only fields and an explanation in the block-editor panel. The server-side capability check still protects saves.",
   },
   {
     id: "package-compatibility",
     Icon: Lock,
-    title: "Package requirements and tested-up-to metadata",
-    text: "The 2.27.1 package lists WordPress 6.3+ and PHP 7.4+ as minimum requirements, and WordPress 7.1 as tested up to. Its WordPress 7.2 note is a focused reproduction, not a broad compatibility test claim.",
+    title: "Package requirements and test scope",
+    text: "The 2.28.0 package requires WordPress 6.3+ and PHP 7.4+ and lists WordPress 7.1 as tested up to. The supplied status note reports targeted WordPress 7.2 / PHP 8.4 / SQLite checks; PHP 7.4, MySQL/MariaDB and the owner's live site were not verified.",
   },
   {
     id: "classic-editor-dock",
@@ -129,7 +135,7 @@ function PublishRank() {
             <span className="serif-accent text-signal-gradient">for every WordPress website.</span>
           </>
         }
-        intro={`I’m UmarJaum, developer of PublishRank SEO for WordPress. Version ${release} is a free, open-source release for businesses, stores, creators and publishers, with optional newsroom tools. This update corrects News sitemap publication-date handling, adds server-side analytics privacy signals and visitor opt-out, protects editorial REST data, and improves sitemap reliability and score feedback. The supplied report documents its test environment and limitations.`}
+        intro={`I’m UmarJaum, developer of PublishRank SEO for WordPress. Version ${release} is a free, open-source release for businesses, stores, creators and publishers, with optional newsroom tools. This update adds one-save Minor edit for typo fixes on published posts, shortens the admin menu and editor panel, and makes block-editor SEO fields read-only for users without the Edit SEO permission. The supplied report documents its test environment and limitations.`}
       >
         <div className="flex flex-wrap gap-3">
           <Magnetic>
@@ -185,14 +191,16 @@ function PublishRank() {
             Release note and package metadata
           </h2>
           <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">
-            The package changelog describes an opaque per-release token on WordPress core CSS and
-            JavaScript URLs when version hiding is enabled. It says this fixes stale cached toolbar
-            CSS and doubled icons after a core update, reproduced on WordPress 7.2.
+            The package changelog describes a shorter admin menu and block-editor SEO panel, the
+            one-save Minor edit option for published-post typo fixes, and corrected read-only
+            behavior for users without Edit SEO permission.
           </p>
           <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">
             The package lists WordPress 6.3+ and PHP 7.4+ as minimum requirements and WordPress 7.1
-            as tested up to. The 7.2 reproduction does not establish broad tested compatibility
-            through WordPress 7.2. No WordPress plugin test matrix was run for this website update.
+            as tested up to. The supplied status note reports 346 integration checks on sandbox
+            WordPress 7.2 / PHP 8.4 / SQLite and browser runs as administrator, author and
+            contributor. PHP 7.4, MySQL/MariaDB and the owner's live site were not verified for this
+            release.
           </p>
         </div>
       </section>
@@ -225,7 +233,7 @@ function PublishRank() {
             src={screens.releaseSitemap}
             alt="PublishRank 2.27.0 Sitemap Hub on a phone-sized viewport"
             label="Sitemap Hub / Mobile"
-            caption="Current-release interface capture at 390 × 844; demo site data only."
+            caption="Historical 2.27.0 interface capture at 390 × 844; demo site data only."
           />
         </div>
       </section>
@@ -234,7 +242,7 @@ function PublishRank() {
         <SectionHead
           eyebrow={`Release fix and product capabilities · ${release}`}
           title="A cross-industry product, with deeper publisher workflows."
-          intro="The first cards describe the 2.27.1 maintenance fix and package compatibility metadata. The remaining cards describe product capabilities carried forward from earlier releases."
+          intro="The first cards describe the 2.28.0 Minor edit, focused editor changes and package test scope. The remaining cards describe product capabilities carried forward from earlier releases."
         />
         <div className="grid gap-4 md:grid-cols-2" data-stagger>
           {tools.map(({ id, Icon, title, text }) => (
@@ -334,7 +342,7 @@ function PublishRank() {
               rel="noopener noreferrer"
               className={ctaVariants({ variant: "glass", size: "lg" })}
             >
-              Read full 2.27.1 release report <ArrowUpRight className="size-4" />
+              Read full 2.28.0 release report <ArrowUpRight className="size-4" />
             </a>
           </div>
         </div>

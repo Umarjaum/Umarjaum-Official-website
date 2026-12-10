@@ -101,7 +101,7 @@ export const workflow = [
 export const stats: { value?: number; display?: string; suffix?: string; label: string }[] = [
   { value: 41, suffix: "+", label: "Built-in SEO tools" },
   { value: 100, suffix: "%", label: "Free & open source" },
-  { display: "v2.27.1", label: "Latest release" },
+  { display: "v2.28.0", label: "Latest release" },
   { value: 0, label: "Ads or trackers on this site" },
 ];
 
@@ -115,20 +115,24 @@ export const faqs = [
     "PublishRank is a free, open-source WordPress SEO plugin for businesses and websites of every kind, including publishers and newsrooms. It combines sitewide metadata, schema, sitemaps, redirects, diagnostics, Local SEO for 134 selectable business options across 14 niches, and specialist editorial tools.",
   ],
   [
-    "What does PublishRank 2.27.1 change?",
-    "When “Hide the WordPress version” is enabled, WordPress core CSS and JavaScript URLs keep an opaque cache token that changes for each core release. This lets browsers and CDNs refresh core assets without exposing the WordPress version. The fix addresses stale toolbar CSS and doubled icons after an update, reproduced on WordPress 7.2.",
+    "What does PublishRank 2.28.0 change?",
+    "It shortens the admin menu and block-editor SEO panel, adds one-save Minor edit for typo fixes on published posts, and makes editor fields read-only for users without Edit SEO permission.",
+  ],
+  [
+    "How does Minor edit work?",
+    "It keeps the last real modified date for one save on a published post. It never changes the publication date, is skipped when the headline, date or status changes, and records each use. It is available in the block and Classic editors.",
   ],
   [
     "Which WordPress and PHP versions does the package list?",
-    "The 2.27.1 package lists WordPress 6.3+ and PHP 7.4+ as minimum requirements, and WordPress 7.1 as tested up to. Its WordPress 7.2 reference describes the specific toolbar-cache reproduction; it is not a general compatibility test claim for 7.2.",
+    "The 2.28.0 package requires WordPress 6.3+ and PHP 7.4+ and lists WordPress 7.1 as tested up to. The supplied status note reports targeted sandbox checks on WordPress 7.2, PHP 8.4 and SQLite; PHP 7.4, MySQL/MariaDB and the owner's live site were not verified.",
   ],
   [
     "Does PublishRank guarantee indexing or search rankings?",
     "No. PublishRank provides SEO controls and diagnostics, but search engines decide what they crawl, index and rank. The plugin does not guarantee indexing, traffic or rankings.",
   ],
   [
-    "Where can I download PublishRank 2.27.1 and check its source?",
-    "Download the 2.27.1 ZIP from this site’s PublishRank page. The official WordPress.org listing, GitHub source and release history are linked there too.",
+    "Where can I download PublishRank 2.28.0 and check its source?",
+    "Download the 2.28.0 ZIP from this site’s PublishRank page. The official WordPress.org listing, GitHub source and release history are linked there too.",
   ],
   [
     "How does a background in physics shape the work?",
