@@ -75,7 +75,7 @@ export function SiteHeader() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)]",
+          "site-header fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)]",
           hidden && !open ? "-translate-y-full" : "translate-y-0",
         )}
       >

@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Loader } from "@/components/site/Loader";
+import { NewYear2027Theme } from "@/components/site/NewYear2027Theme";
 import { ctaVariants } from "@/components/site/cta";
 import { DESCRIPTION, LEGAL_NAME, SITE_NAME, SOCIALS } from "@/lib/site";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
@@ -151,6 +152,7 @@ function RootComponent() {
         Skip to content
       </a>
       <Loader />
+      <NewYear2027Theme />
       <SiteHeader />
       <main id="main">
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
