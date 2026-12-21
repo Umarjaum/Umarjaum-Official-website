@@ -20,23 +20,47 @@ import { SectionHead } from "@/components/site/SectionHead";
 import { SocialCards } from "@/components/site/SocialIcons";
 import { Spotlight } from "@/components/site/Spotlight";
 import { capabilities, faqs, principles, screens, stats, workflow, work } from "@/lib/content";
+import { isNewYear2027Active, newYear2027CreativeWorkSchema } from "@/lib/new-year-2027";
 import { faqSchema, pageHead, softwareSchema } from "@/lib/seo";
-import { DESCRIPTION, PUBLISHRANK_URL, PUBLISHRANK_VERSION, PUBLISHRANK_WPORG } from "@/lib/site";
+import {
+  DESCRIPTION,
+  PUBLISHRANK_URL,
+  PUBLISHRANK_VERSION,
+  PUBLISHRANK_WPORG,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
-  head: () =>
-    pageHead({
+  head: () => {
+    const now = Date.now();
+    const seasonal = isNewYear2027Active(now);
+    const title = seasonal
+      ? "Happy New Year 2027 from UmarJaum — Muhammad Umar Jabbar"
+      : "UmarJaum — Muhammad Umar Jabbar, Physicist, Developer & SEO of PublishRank";
+    const description = seasonal
+      ? "Happy New Year 2027 from UmarJaum. A fresh year and a clearer path forward from Muhammad Umar Jabbar, founder of PublishRank."
+      : DESCRIPTION;
+    const seasonalSchema = newYear2027CreativeWorkSchema(now, {
+      siteUrl: SITE_URL,
+      siteName: SITE_NAME,
+      description,
+    });
+
+    return pageHead({
       path: "/",
-      title: "UmarJaum — Muhammad Umar Jabbar, Physicist, Developer & SEO of PublishRank",
-      description: DESCRIPTION,
+      title,
+      description,
       image: "/og/og-home.jpg",
-      imageAlt:
-        "UmarJaum — Build the system. Explain the signal. Physicist, developer and SEO of PublishRank",
+      imageAlt: seasonal
+        ? "Happy New Year 2027 from UmarJaum — Muhammad Umar Jabbar"
+        : "UmarJaum — Build the system. Explain the signal. Physicist, developer and SEO of PublishRank",
       pageType: "ProfilePage",
-      extraGraph: [softwareSchema(), faqSchema("/")],
-    }),
+      extraGraph: [softwareSchema(), faqSchema("/"), ...(seasonalSchema ? [seasonalSchema] : [])],
+    });
+  },
   component: Home,
 });
 

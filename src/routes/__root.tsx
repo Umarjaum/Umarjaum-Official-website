@@ -17,6 +17,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { Loader } from "@/components/site/Loader";
 import { NewYear2027Theme } from "@/components/site/NewYear2027Theme";
 import { ctaVariants } from "@/components/site/cta";
+import { isNewYear2027Active } from "@/lib/new-year-2027";
 import { DESCRIPTION, LEGAL_NAME, SITE_NAME, SOCIALS } from "@/lib/site";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
 
@@ -128,7 +129,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      data-seasonal-theme={isNewYear2027Active(Date.now()) ? "new-year-2027" : undefined}
+    >
       <head>
         <HeadContent />
       </head>
