@@ -267,19 +267,31 @@ export function SiteFooter() {
 
         {/* Bottom bar */}
         <div className="relative border-t border-border">
-          <div className="wrap flex flex-col gap-4 py-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
-            <span>
-              © {new Date().getFullYear()} UmarJaum · {LEGAL_NAME}. All rights reserved.
-            </span>
-            <a
-              href={PUBLISHRANK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
-            >
-              <span className="size-2 animate-pulse-ring rounded-full bg-mint" aria-hidden="true" />
-              SEO powered by PublishRank v{PUBLISHRANK_VERSION}
-            </a>
+          <div className="wrap flex flex-col gap-4 py-6 text-xs text-muted-foreground">
+            <p className="max-w-5xl leading-relaxed">
+              © {new Date().getFullYear()} UmarJaum · {LEGAL_NAME}. Unless otherwise noted, original
+              writing, visual design, graphics, and site branding are owned by {LEGAL_NAME} or used
+              with permission. Rights in those materials are reserved; except where applicable law
+              or an express licence allows it, reproduction, republication, redistribution,
+              adaptation, or commercial use requires prior written permission. The PublishRank
+              WordPress plugin is a separate open-source work distributed under GNU GPL version 2 or
+              later; that licence governs use and distribution of the software. Third-party
+              materials and marks remain with their respective rights holders.
+            </p>
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <a
+                href={PUBLISHRANK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
+              >
+                <span
+                  className="size-2 animate-pulse-ring rounded-full bg-mint"
+                  aria-hidden="true"
+                />
+                SEO powered by PublishRank v{PUBLISHRANK_VERSION}
+              </a>
+            </div>
           </div>
         </div>
       </div>
