@@ -16,9 +16,9 @@ export const Route = createFileRoute("/about")({
   head: () =>
     pageHead({
       path: "/about",
-      title: "About Muhammad Umar Jabbar (UmarJaum) — Physicist, Developer & SEO",
+      title: "Muhammad Umar Jabbar (UmarJaum) | Physicist & SEO Engineer",
       description:
-        "Meet Muhammad Umar Jabbar, known publicly as UmarJaum: a physicist from Pakistan and the founder, CEO, developer and SEO engineer of PublishRank.",
+        "Learn about Muhammad Umar Jabbar (UmarJaum), a physicist, developer and SEO engineer in Pakistan and founder of PublishRank.",
       image: "/og/og-about.jpg",
       imageAlt:
         "About Muhammad Umar Jabbar (UmarJaum) — a physicist who builds the layer beneath the story",

@@ -39,7 +39,7 @@ export const Route = createFileRoute("/")({
     const seasonal = isNewYear2027Active(now);
     const title = seasonal
       ? "Happy New Year 2027 from UmarJaum — Muhammad Umar Jabbar"
-      : "UmarJaum — Muhammad Umar Jabbar, Physicist, Developer & SEO of PublishRank";
+      : "UmarJaum | Physicist, Developer & SEO Engineer";
     const description = seasonal
       ? "Happy New Year 2027 from UmarJaum. A fresh year and a clearer path forward from Muhammad Umar Jabbar, founder of PublishRank."
       : DESCRIPTION;
@@ -118,8 +118,8 @@ function Home() {
               className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl"
             >
               I’m Muhammad Umar Jabbar — known publicly as UmarJaum — a physicist, developer and SEO
-              engineer. I founded and build PublishRank, a WordPress product for teams managing
-              search, content and site operations.
+              engineer. I founded and build PublishRank, a free, open-source WordPress SEO plugin
+              for businesses, publishers and teams managing search, content and site operations.
             </p>
             <div data-hero-fade className="mt-9 flex flex-wrap gap-3">
               <Magnetic>
